@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panto </title>
+    <meta name="description"
+      content="Panto is a furniture shop for minimalist, modern interiors — chairs, sofas, beds and lighting made well, priced fairly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/media.css">
+  </head>
+  <body>
+
+    <!-- ============ ICON SPRITE ============ -->
+    <svg style="display:none" aria-hidden="true">
+      <symbol id="ic-armchair" viewBox="0 0 120 110">
+        <rect x="22" y="18" width="76" height="54" rx="16"
+          fill="var(--accent-soft)" stroke="currentColor" stroke-width="3" />
+        <rect x="14" y="60" width="92" height="22" rx="11" fill="currentColor"
+          opacity="0.12" stroke="currentColor" stroke-width="3" />
+        <rect x="6" y="40" width="16" height="44" rx="8" fill="none"
+          stroke="currentColor" stroke-width="3" />
+        <rect x="98" y="40" width="16" height="44" rx="8" fill="none"
+          stroke="currentColor" stroke-width="3" />
+        <line x1="26" y1="92" x2="20" y2="106" stroke="currentColor"
+          stroke-width="3" stroke-linecap="round" />
+        <line x1="94" y1="92" x2="100" y2="106" stroke="currentColor"
+          stroke-width="3" stroke-linecap="round" />
+        <line x1="42" y1="92" x2="38" y2="106" stroke="currentColor"
+          stroke-width="3" stroke-linecap="round" />
+        <line x1="78" y1="92" x2="82" y2="106" stroke="currentColor"
+          stroke-width="3" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="ic-sofa" viewBox="0 0 160 110">
+        <rect x="20" y="18" width="120" height="50" rx="18"
+          fill="var(--accent-soft)" stroke="currentColor" stroke-width="3" />
+        <rect x="10" y="58" width="140" height="24" rx="12" fill="currentColor"
+          opacity="0.12" stroke="currentColor" stroke-width="3" />
+        <line x1="80" y1="60" x2="80" y2="80" stroke="currentColor"
+          stroke-width="2.5" opacity="0.5" />
+        <line x1="80" y1="20" x2="80" y2="66" stroke="currentColor"
+          stroke-width="2.5" opacity="0.5" />
+        <rect x="2" y="36" width="18" height="48" rx="9" fill="none"
+          stroke="currentColor" stroke-width="3" />
+        <rect x="140" y="36" width="18" height="48" rx="9" fill="none"
+          stroke="currentColor" stroke-width="3" />
+        <line x1="28" y1="94" x2="24" y2="106" stroke="currentColor"
+          stroke-width="3" stroke-linecap="round" />
+        <line x1="132" y1="94" x2="136" y2="106" stroke="currentColor"
+          stroke-width="3" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="ic-lamp" viewBox="0 0 90 130">
+        <ellipse cx="45" cy="120" rx="22" ry="6" fill="none"
+          stroke="currentColor" stroke-width="3" />
+        <line x1="45" y1="114" x2="45" y2="46" stroke="currentColor"
+          stroke-width="3" />
+        <polygon points="30,14 60,14 68,46 22,46" fill="var(--accent-soft)"
+          stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+      </symbol>
+
+      <symbol id="ic-gem" viewBox="0 0 48 48">
+        <polygon points="24,4 40,18 32,44 16,44 8,18" fill="none"
+          stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+        <line x1="8" y1="18" x2="40" y2="18" stroke="currentColor"
+          stroke-width="2.2" />
+        <line x1="24" y1="4" x2="16" y2="44" stroke="currentColor"
+          stroke-width="2" opacity="0.6" />
+        <line x1="24" y1="4" x2="32" y2="44" stroke="currentColor"
+          stroke-width="2" opacity="0.6" />
+      </symbol>
+
+      <symbol id="ic-tag" viewBox="0 0 48 48">
+        <path d="M6 22 L22 6 H40 V24 L24 40 Z" fill="none" stroke="currentColor"
+          stroke-width="2.6" stroke-linejoin="round" />
+        <circle cx="30" cy="14" r="3.4" fill="none" stroke="currentColor"
+          stroke-width="2.4" />
+      </symbol>
+
+      <symbol id="ic-grid" viewBox="0 0 48 48">
+        <rect x="6" y="6" width="16" height="16" rx="4" fill="none"
+          stroke="currentColor" stroke-width="2.6" />
+        <rect x="26" y="6" width="16" height="16" rx="4" fill="none"
+          stroke="currentColor" stroke-width="2.6" />
+        <rect x="6" y="26" width="16" height="16" rx="4" fill="none"
+          stroke="currentColor" stroke-width="2.6" />
+        <rect x="26" y="26" width="16" height="16" rx="4"
+          fill="var(--accent-soft)" stroke="currentColor" stroke-width="2.6" />
+      </symbol>
+
+      <symbol id="ic-cart" viewBox="0 0 24 24">
+        <path d="M9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+        <path
+          d="M5 7h14l-1.4 12.2a1.6 1.6 0 0 1-1.6 1.4H8a1.6 1.6 0 0 1-1.6-1.4L5 7Z"
+          fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linejoin="round" />
+      </symbol>
+
+      <symbol id="ic-menu" viewBox="0 0 24 24">
+        <line x1="4" y1="6" x2="20" y2="6" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+        <line x1="4" y1="12" x2="20" y2="12" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+        <line x1="4" y1="18" x2="20" y2="18" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="ic-close" viewBox="0 0 24 24">
+        <line x1="5" y1="5" x2="19" y2="19" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+        <line x1="19" y1="5" x2="5" y2="19" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="ic-search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="6" fill="none" stroke="currentColor"
+          stroke-width="1.8" />
+        <line x1="14.6" y1="14.6" x2="20" y2="20" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="ic-plus" viewBox="0 0 24 24">
+        <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+        <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="ic-chevron" viewBox="0 0 24 24">
+        <polyline points="6,9 12,15 18,9" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+
+      <symbol id="ic-arrow-l" viewBox="0 0 24 24">
+        <polyline points="15,5 9,12 15,19" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ic-arrow-r" viewBox="0 0 24 24">
+        <polyline points="9,5 15,12 9,19" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+
+      <symbol id="ic-social-f" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="6" fill="none"
+          stroke="currentColor" stroke-width="1.6" />
+        <path
+          d="M14 8h-1.5A1.8 1.8 0 0 0 10.7 9.8V12H9v2.4h1.7V19h2.5v-4.6H15l.3-2.4h-2v-1.7c0-.5.3-.8.9-.8H15z"
+          fill="currentColor" />
+      </symbol>
+      <symbol id="ic-social-x" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="6" fill="none"
+          stroke="currentColor" stroke-width="1.6" />
+        <line x1="8" y1="8" x2="16" y2="16" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+        <line x1="16" y1="8" x2="8" y2="16" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="ic-social-ig" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="7" fill="none"
+          stroke="currentColor" stroke-width="1.6" />
+        <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor"
+          stroke-width="1.6" />
+        <circle cx="17" cy="7" r="1.1" fill="currentColor" />
+      </symbol>
+    </svg>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" id="siteNav">
+      <div class="container nav-row">
+        <a href="#top" class="logo">Panto</a>
+
+        <nav class="nav-links" id="navLinks">
+          <div class="nav-item" id="furnitureItem">
+            <button class="nav-item-btn" id="furnitureToggle"
+              aria-expanded="false" aria-haspopup="true">
+              Furniture <svg class="ic" width="14" height="14"><use
+                  href="#ic-chevron" /></svg>
+            </button>
+            <div class="nav-dropdown" role="menu">
+              <a href="#bestsellers" data-cat="chair"
+                class="cat-link">Chairs</a>
+              <a href="#bestsellers" data-cat="sofa" class="cat-link">Sofas</a>
+              <a href="#bestsellers" data-cat="bed" class="cat-link">Beds</a>
+              <a href="#bestsellers" data-cat="lamp" class="cat-link">Lamps</a>
+            </div>
+          </div>
+          <a href="#bestsellers">Shop</a>
+          <a href="#experience">About Us</a>
+          <a href="#footer">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn menu-toggle" id="menuToggle"
+            aria-label="Open menu" aria-expanded="false">
+            <svg class="ic" id="menuIcon"><use href="#ic-menu" /></svg>
+          </button>
+          <button class="icon-btn" id="cartBtn" aria-label="View cart">
+            <svg class="ic"><use href="#ic-cart" /></svg>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+
+      <!-- ============ HERO ============ -->
+      <section class="hero" style="padding-top:0;">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Make your interior more minimalistic &amp; modern</h1>
+            <p>Turn any room into a calmer, more considered space — pieces built
+              for everyday use, not just for the photo.</p>
+
+            <form class="search-form" id="searchForm" role="search">
+              <label for="searchInput" class="visually-hidden">Search
+                furniture</label>
+              <input type="text" id="searchInput"
+                placeholder="Search furniture — try “chair”" autocomplete="off">
+              <button type="submit" aria-label="Search">
+                <svg class="ic"><use href="#ic-search" /></svg>
+              </button>
+            </form>
+
+            <div class="swatches">
+              <span>Available in</span>
+              <div class="swatch-dots">
+                <button class="swatch-dot is-active" data-swatch="accent"
+                  aria-label="Terracotta finish"></button>
+                <button class="swatch-dot" data-swatch="teal"
+                  aria-label="Forest finish"></button>
+                <button class="swatch-dot" data-swatch="gold"
+                  aria-label="Brass finish"></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <span class="shadow"></span>
+      </section>
+
+      <!-- ============ WHY CHOOSING US ============ -->
+      <section id="why" class="why">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Why choosing us</span>
+            <h2>Three reasons people stick with Panto</h2>
+          </div>
+          <div class="why-grid">
+            <div class="why-card">
+              <div class="why-icon"><svg class="ic"><use
+                    href="#ic-gem" /></svg></div>
+              <h3>Luxury facilities</h3>
+              <p>Every piece comes finished the way a workshop would finish it
+                for itself — tight joinery, real wood, no shortcuts you'd notice
+                in six months.</p>
+              <a href="#" class="link-arrow">More info <span>→</span></a>
+            </div>
+            <div class="why-card">
+              <div class="why-icon"><svg class="ic"><use
+                    href="#ic-tag" /></svg></div>
+              <h3>Affordable price</h3>
+              <p>Good materials don't have to come with a markup for the name on
+                the tag. We keep the chain short, so the price reflects what's
+                actually in the piece.</p>
+              <a href="#" class="link-arrow">More info <span>→</span></a>
+            </div>
+            <div class="why-card">
+              <div class="why-icon"><svg class="ic"><use
+                    href="#ic-grid" /></svg></div>
+              <h3>Many choices</h3>
+              <p>Browse by room, material, or mood — chairs, sofas, beds, and
+                lighting, in enough finishes that something will actually match
+                what you have.</p>
+              <a href="#" class="link-arrow">More info <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BEST SELLERS ============ -->
+      <section id="bestsellers" class="section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Best selling</span>
+            <h2>Pieces people keep coming back for</h2>
+          </div>
+
+          <div class="tabs" id="tabs" role="tablist">
+            <button class="tab-btn is-active" data-cat="chair" role="tab"
+              aria-selected="true">Chairs</button>
+            <button class="tab-btn" data-cat="bed" role="tab"
+              aria-selected="false">Beds</button>
+            <button class="tab-btn" data-cat="sofa" role="tab"
+              aria-selected="false">Sofas</button>
+            <button class="tab-btn" data-cat="lamp" role="tab"
+              aria-selected="false">Lamps</button>
+          </div>
+
+          <div class="search-status" id="searchStatus" style="display:none;">
+            <span id="searchStatusText"></span>
+            <button id="clearSearch">Clear search</button>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+
+          <!-- product images  -->
+          <div class="view-all-wrap">
+            <a href="#bestsellers" class="link-arrow">View all
+              <span>→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section id="experience">
+        <div class="container split">
+          <div class="split-art">
+            <div class="art-card">
+              <img src="images/Rectangle 14466.png" alt>
+              <div class="art-badge"><span class="dot"></span> Built to a brief,
+                not a template</div>
+            </div>
+          </div>
+          <div class="split-copy">
+            <span class="eyebrow">Experience</span>
+            <h2>We provide you the best experience</h2>
+            <p>You don't have to guess how a piece will look or feel before it
+              arrives. Our design team works directly with the workshops that
+              build each item, so proportions, upholstery, and finish are
+              settled before the first cut is made.</p>
+            <a href="#" class="link-arrow">More info <span>→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MATERIALS ============ -->
+
+      <section class="section-alt"
+        style="position: relative; overflow: hidden;">
+        <div class="container split reverse">
+          <!-- LEFT: Copy Section -->
+          <div class="split-copy">
+            <span class="eyebrow">Materials</span>
+            <h2>Materials we take seriously</h2>
+            <p>We're particular about where things come from — kiln-dried
+              hardwood, woven natural fibers, and finishes that hold up to daily
+              use, sourced from makers we've worked with for years. None of that
+              shows up as a price hike.</p>
+            <a href="#" class="link-arrow">More info <span>→</span></a>
+          </div>
+
+          <!-- RIGHT: Images Section -->
+          <section class="materials">
+            <div class="grid">
+              <div class="left">
+                <img class="img-one" src="images/Rectangle 14501.png"
+                  alt="Material detail 1">
+                <img class="img-two" src="images/Rectangle 14510.png"
+                  alt="Material detail 2">
+              </div>
+
+              <div class="right">
+                <img class="img-three" src="images/Rectangle 1446.png"
+                  alt="Material showcase">
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ TESTIMONIALS ============ -->
+      <section id="testimonials">
+        <div class="container">
+          <div class="testi-head">
+            <div class="section-head" style="margin-bottom:0;">
+              <span class="eyebrow">Testimonials</span>
+              <h2>Our client reviews</h2>
+            </div>
+            <div class="testi-nav">
+              <button class="icon-btn" id="testiPrev"
+                aria-label="Previous review"><svg class="ic"><use
+                    href="#ic-arrow-l" /></svg></button>
+              <button class="icon-btn" id="testiNext"
+                aria-label="Next review"><svg class="ic"><use
+                    href="#ic-arrow-r" /></svg></button>
+            </div>
+          </div>
+
+          <div class="testi-track" id="testiTrack"></div>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section>
+        <div class="container">
+          <div class="cta-band">
+            <h2>Ready to make a room feel like yours?</h2>
+            <a href="#bestsellers" class="btn btn-primary">Shop the
+              collection</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#top" class="logo">Panto</a>
+            <p>Furniture for rooms you actually live in — considered, well-made,
+              and easy to love.</p>
+            <div class="social-row">
+              <a href="#" class="icon-btn" aria-label="Panto on Facebook"><svg
+                  class="ic"><use href="#ic-social-f" /></svg></a>
+              <a href="#" class="icon-btn" aria-label="Panto on X"><svg
+                  class="ic"><use href="#ic-social-x" /></svg></a>
+              <a href="#" class="icon-btn" aria-label="Panto on Instagram"><svg
+                  class="ic"><use href="#ic-social-ig" /></svg></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="#bestsellers" class="cat-link"
+                  data-cat="chair">Chairs</a></li>
+              <li><a href="#bestsellers" class="cat-link"
+                  data-cat="sofa">Sofas</a></li>
+              <li><a href="#bestsellers" class="cat-link"
+                  data-cat="bed">Beds</a></li>
+              <li><a href="#bestsellers" class="cat-link"
+                  data-cat="lamp">Lamps</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Delivery &amp; setup</a></li>
+              <li><a href="#">Interior consult</a></li>
+              <li><a href="#">Care &amp; repair</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#experience">About us</a></li>
+              <li><a href="#footer">Contact</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Panto. All rights reserved.</p>
+          <div class="footer-legal">
+            <a href="#">Terms &amp; conditions</a>
+            <a href="#">Privacy policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast"><span class="dot"></span><span
+        id="toastText"></span></div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
